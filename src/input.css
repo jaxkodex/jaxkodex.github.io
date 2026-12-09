@@ -7,6 +7,10 @@
     scroll-behavior: smooth;
   }
 
+  ::selection {
+    @apply bg-accent-tint text-ink;
+  }
+
   .post p {
     @apply mb-5 text-base leading-relaxed text-gray-300;
   }

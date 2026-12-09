@@ -28,3 +28,5 @@ test/dest
 tmp/*
 
 node_modules
+# Local build cache
+.cache/

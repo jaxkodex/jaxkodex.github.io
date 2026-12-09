@@ -1,0 +1,30 @@
+<aside class="order-2 flex flex-col gap-6 lg:order-1">
+
+  <nav aria-label="{% if page.lang == 'es' %}Secciones{% else %}Sections{% endif %}">
+    <ul class="flex flex-row flex-wrap gap-x-5 gap-y-2 text-small text-ink lg:flex-col lg:gap-y-2">
+      <li><a class="transition-colors hover:text-accent" href="#work">{% if page.lang == "es" %}Trabajo{% else %}Work{% endif %}</a></li>
+      <li><a class="transition-colors hover:text-accent" href="#writing">{% if page.lang == "es" %}Artículos{% else %}Writing{% endif %}</a></li>
+      <li><a class="transition-colors hover:text-accent" href="#about">{% if page.lang == "es" %}Sobre mí{% else %}About{% endif %}</a></li>
+      <li><a class="transition-colors hover:text-accent" href="#contact">{% if page.lang == "es" %}Contacto{% else %}Contact{% endif %}</a></li>
+    </ul>
+  </nav>
+
+  <div class="flex flex-col gap-1.5 border-t border-line pt-6">
+    <span class="text-label text-ink-soft">{% if page.lang == "es" %}Actualmente{% else %}Currently{% endif %}</span>
+    <p class="max-w-[30ch] text-label leading-[1.6] text-ink-soft">
+      {% if page.lang == "es" %}
+      Platform engineering en Playtomic, tras cuatro años en Glovo.
+      {% else %}
+      Platform engineering at Playtomic, after four years at Glovo.
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-1.5 border-t border-line pt-6">
+    <span class="text-label text-ink-soft">{% if page.lang == "es" %}Contacto{% else %}Contact{% endif %}</span>
+    <a class="mt-1 w-fit text-small text-accent hover:underline decoration-accent-tint decoration-2 underline-offset-4" href="mailto:hello@jaxkodex.com">hello@jaxkodex.com</a>
+    <a class="w-fit text-label text-ink-soft transition-colors hover:text-accent" href="https://github.com/jaxkodex" target="_blank" rel="noopener">GitHub</a>
+    <a class="w-fit text-label text-ink-soft transition-colors hover:text-accent" href="https://www.linkedin.com/in/jaxkodex" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+</aside>

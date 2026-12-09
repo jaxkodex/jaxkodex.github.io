@@ -1,0 +1,28 @@
+{% if page.lang == "es" %}
+  {% assign works = site.data.works_es %}
+{% else %}
+  {% assign works = site.data.works %}
+{% endif %}
+
+<section id="work" class="flex flex-col">
+  <p class="pb-3 text-label text-ink-soft">{% if page.lang == "es" %}Trabajo{% else %}Work{% endif %}</p>
+
+  {% for work in works %}
+  <article class="group flex flex-col border-t border-line py-6 pb-8">
+
+    <div class="flex items-baseline justify-between gap-6">
+      <h2 class="text-h3 font-semibold leading-[1.25] tracking-[-0.012em] text-ink transition-colors group-hover:text-accent">
+        {{ work.title }}
+      </h2>
+      <span class="flex-none text-label text-ink-soft">{{ work.year }}</span>
+    </div>
+
+    <p class="mt-1.5 text-label text-ink-soft">{{ work.meta }}</p>
+
+    <p class="mt-3 max-w-[64ch] text-body text-ink-soft">{{ work.description }}</p>
+
+    <p class="mt-3 text-label text-ink-soft">{{ work.tags | join: " / " }}</p>
+
+  </article>
+  {% endfor %}
+</section>

@@ -1,0 +1,34 @@
+<section id="about" class="flex flex-col">
+  <h1 class="max-w-[30ch] text-[32px] font-semibold leading-[1.18] tracking-[-0.022em] text-ink md:text-h1">
+    {% if page.lang == "es" %}
+    Diez años construyendo sistemas backend, y los equipos que los mantienen en marcha.
+    {% else %}
+    Ten years building backend systems, and the teams that keep them running.
+    {% endif %}
+  </h1>
+
+  <p class="mt-6 max-w-[62ch] text-body text-ink-soft">
+    {% if page.lang == "es" %}
+    Engineering manager en Madrid, con raíces en Perú. Paso los días entre decisiones de arquitectura y las personas que las sostienen: plataformas multi-tenant, infraestructura cloud, y servicios en Go que siguen aburridos bajo carga.
+    {% else %}
+    Engineering manager in Madrid, from Peru. I spend my days between architecture decisions and the people who carry them: multi-tenant platforms, cloud infrastructure, and Go services that stay boring under load.
+    {% endif %}
+  </p>
+
+  <p class="mt-4 max-w-[62ch] text-body text-ink-soft">
+    {% if page.lang == "es" %}
+    Lo que aporto: límites de servicio y propiedad del dato decididos antes del primer sprint; Kubernetes y Terraform lo bastante pequeños para que un equipo de seis los opere; managers que todavía leen los pull requests.
+    {% else %}
+    What I bring: service boundaries and data ownership settled before the first sprint; Kubernetes and Terraform small enough for a team of six to operate; managers who still read the pull requests.
+    {% endif %}
+  </p>
+
+  <div class="mt-8 flex flex-wrap items-center gap-6">
+    <a class="rounded bg-ink px-5 py-[11px] text-small font-medium text-white transition-colors hover:bg-accent" href="#work">
+      {% if page.lang == "es" %}Ver el trabajo{% else %}See the work{% endif %}
+    </a>
+    <a class="border-b border-line pb-0.5 text-small text-ink transition-colors hover:border-accent hover:text-accent" href="mailto:hello@jaxkodex.com">
+      {% if page.lang == "es" %}O escríbeme{% else %}Or write to me{% endif %}
+    </a>
+  </div>
+</section>

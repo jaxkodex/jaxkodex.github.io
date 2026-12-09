@@ -1,4 +1,3 @@
-
 <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-gray-800/50 text-white" role="navigation" aria-label="main navigation">
   <div class="container mx-auto px-6 lg:px-12 py-4 flex justify-between items-center">
 
@@ -9,34 +8,18 @@
 
     <!-- Desktop Nav -->
     <div class="hidden md:flex items-center gap-8">
-      {% if page.layout == "landing" %}
-        {% if page.lang == "es" %}
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#about">Acerca de</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#craftsmanship">Servicios</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#works">Proyectos</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#blog">Insights</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#contact">Contacto</a>
-        {% else %}
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#about">About</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#craftsmanship">Services</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#works">Works</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#blog">Insights</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="#contact">Contact</a>
-        {% endif %}
+      {% if page.lang == "es" %}
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#about">Acerca de</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/servicios.html' | relative_url }}">Servicios</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#work">Trabajo</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#writing">Artículos</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#contact">Contacto</a>
       {% else %}
-        {% if page.lang == "es" %}
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#about">Acerca de</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#craftsmanship">Servicios</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#works">Proyectos</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#blog">Insights</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#contact">Contacto</a>
-        {% else %}
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#about">About</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#craftsmanship">Services</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#works">Works</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#blog">Insights</a>
-        <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#contact">Contact</a>
-        {% endif %}
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#about">About</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/services.html' | relative_url }}">Services</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#work">Work</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#writing">Writing</a>
+      <a class="text-sm text-gray-400 hover:text-white transition-colors" href="{{ '/' | relative_url }}#contact">Contact</a>
       {% endif %}
 
       <!-- Language Switcher -->
@@ -49,7 +32,7 @@
       {% endfor %}
 
       <!-- Hire Me CTA -->
-      <a href="#contact" class="bg-lime-400 hover:bg-lime-300 text-black font-display font-bold text-xs uppercase tracking-[0.1em] px-5 py-2.5 rounded-lg transition-colors">
+      <a href="{{ '/' | relative_url }}#contact" class="bg-lime-400 hover:bg-lime-300 text-black font-display font-bold text-xs uppercase tracking-[0.1em] px-5 py-2.5 rounded-lg transition-colors">
         {% if page.lang == "es" %}Contrátame{% else %}Hire Me{% endif %}
       </a>
     </div>
@@ -65,34 +48,18 @@
   <!-- Mobile Nav -->
   <div id="mobile-menu" class="hidden md:hidden border-t border-gray-800/50 bg-black/95 backdrop-blur-md">
     <div class="container mx-auto px-6 py-6 flex flex-col gap-4">
-      {% if page.layout == "landing" %}
-        {% if page.lang == "es" %}
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#about">Acerca de</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#craftsmanship">Servicios</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#works">Proyectos</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#blog">Insights</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#contact">Contacto</a>
-        {% else %}
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#about">About</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#craftsmanship">Services</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#works">Works</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#blog">Insights</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="#contact">Contact</a>
-        {% endif %}
+      {% if page.lang == "es" %}
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#about">Acerca de</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/servicios.html' | relative_url }}">Servicios</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#work">Trabajo</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#writing">Artículos</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#contact">Contacto</a>
       {% else %}
-        {% if page.lang == "es" %}
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#about">Acerca de</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#craftsmanship">Servicios</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#works">Proyectos</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#blog">Insights</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#contact">Contacto</a>
-        {% else %}
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#about">About</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#craftsmanship">Services</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#works">Works</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#blog">Insights</a>
-        <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#contact">Contact</a>
-        {% endif %}
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#about">About</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/services.html' | relative_url }}">Services</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#work">Work</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#writing">Writing</a>
+      <a class="text-gray-400 hover:text-white transition-colors py-1" href="{{ '/' | relative_url }}#contact">Contact</a>
       {% endif %}
 
       <div class="flex items-center gap-4 pt-4 border-t border-gray-800/50">
@@ -104,7 +71,7 @@
         {% endif %}
         {% endfor %}
 
-        <a href="#contact" class="bg-lime-400 hover:bg-lime-300 text-black font-display font-bold text-xs uppercase tracking-[0.1em] px-5 py-2.5 rounded-lg transition-colors ml-auto">
+        <a href="{{ '/' | relative_url }}#contact" class="bg-lime-400 hover:bg-lime-300 text-black font-display font-bold text-xs uppercase tracking-[0.1em] px-5 py-2.5 rounded-lg transition-colors ml-auto">
           {% if page.lang == "es" %}Contrátame{% else %}Hire Me{% endif %}
         </a>
       </div>

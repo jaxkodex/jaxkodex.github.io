@@ -1,0 +1,29 @@
+{% assign posts = site.posts | where: "lang", page.lang %}
+{% if posts.size > 0 %}
+
+{% if page.lang == "es" %}
+  {% assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
+{% endif %}
+
+<section id="writing" class="flex flex-col">
+  <p class="pb-3 text-label text-ink-soft">{% if page.lang == "es" %}Artículos{% else %}Writing{% endif %}</p>
+
+  {% for post in posts limit:3 %}
+  {% assign minutos = post.content | strip_html | number_of_words | plus: 199 | divided_by: 200 %}
+  <a class="group flex items-baseline justify-between gap-6 border-t border-line py-3" href="{{ post.url | relative_url }}">
+    <span class="text-body text-ink transition-colors group-hover:text-accent">{{ post.title }}</span>
+    <span class="flex-none text-label text-ink-soft">
+      {% if page.lang == "es" %}
+        {% assign mes = post.date | date: "%-m" | minus: 1 %}
+        {{ post.date | date: "%-d" }} {{ meses[mes] }} {{ post.date | date: "%Y" }}
+      {% else %}
+        {{ post.date | date: "%-d %b %Y" }}
+      {% endif %}
+      · {{ minutos }} min
+    </span>
+  </a>
+  {% endfor %}
+
+</section>
+
+{% endif %}

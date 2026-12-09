@@ -1,26 +1,23 @@
 - id: nexus-cloud
   title: "Nexus Cloud"
-  subtitle: "SAAS, MULTI-TENANT, AWS"
-  description: "Architected a scalable multi-tenant cloud platform serving enterprise clients, built on AWS with Kubernetes orchestration and Go microservices powering a modern distributed system."
+  meta: "Multi-tenant SaaS platform, on AWS"
+  description: "Architected a multi-tenant cloud platform for enterprise clients: Kubernetes orchestration, Go microservices, and every environment defined as code. Built the control plane and the team that runs it."
   year: 2024
-  gradient: "from-cyan-900/40 to-blue-900/40"
   tags: ["AWS", "Kubernetes", "Go", "Terraform"]
   featured: true
 
 - id: vibe-coding-ai
   title: "Vibe Coding AI"
-  subtitle: "AI, DEVELOPER TOOLS, PYTHON"
-  description: "Built an AI-powered development assistant that leverages large language models to generate production-ready code and accelerate engineering workflows."
+  meta: "Developer tools, LLM-assisted"
+  description: "An AI pair that reads the repository before it writes: retrieval over the codebase, review gates, and generated changes that survive a real review."
   year: 2025
-  gradient: "from-amber-900/40 to-yellow-900/40"
-  tags: ["AI/ML", "Python", "TypeScript"]
+  tags: ["Python", "TypeScript", "LLM"]
   featured: true
 
 - id: go-shortener
   title: "Go Shortener"
-  subtitle: "GO, AWS, SERVERLESS"
-  description: "High-performance URL shortener built with Go, deployed on AWS using S3 and CloudFront for globally distributed, low-latency redirects."
+  meta: "Serverless, edge delivery"
+  description: "A URL shortener answering in single-digit milliseconds worldwide: Go handlers, S3 for the link ledger, CloudFront at the edge."
   year: 2022
-  gradient: "from-emerald-900/40 to-green-900/40"
-  tags: ["Go", "AWS", "S3", "CloudFront"]
+  tags: ["Go", "S3", "CloudFront"]
   featured: true

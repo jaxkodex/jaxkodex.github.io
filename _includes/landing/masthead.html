@@ -1,0 +1,23 @@
+<header class="mx-auto max-w-[1160px] px-6 md:px-8">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line py-5">
+
+    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span class="text-small font-semibold tracking-[-0.01em] text-ink">Jorge Vilca</span>
+      <span class="text-label text-ink-soft">
+        {% if page.lang == "es" %}Engineering manager, backend y cloud{% else %}Engineering manager, backend &amp; cloud{% endif %}
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-label text-ink-soft">
+      <span class="inline-block h-1.5 w-1.5 flex-none rounded-full bg-accent" aria-hidden="true"></span>
+      <span>{% if page.lang == "es" %}Disponible para roles de liderazgo{% else %}Available for leadership roles{% endif %}</span>
+      <span class="text-line">·</span>
+      {% if page.lang == "es" %}
+      <a class="transition-colors hover:text-accent" href="{{ '/' | relative_url }}">EN</a>
+      {% else %}
+      <a class="transition-colors hover:text-accent" href="{{ '/es.html' | relative_url }}">ES</a>
+      {% endif %}
+    </div>
+
+  </div>
+</header>

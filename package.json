@@ -7,7 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch",
-    "prod": "tailwindcss -o assets/css/styles.css --minify",
+    "prod": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
     "prepare": "husky install"
   },
   "repository": {

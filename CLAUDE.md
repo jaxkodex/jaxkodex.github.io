@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Jekyll-based personal blog and portfolio site hosted on GitHub Pages. The site features a bilingual interface (English and Spanish) with blog posts written in Markdown, styled using Tailwind CSS. The homepage is a single-page landing with anchor-linked sections (hero, works, craftsmanship, blog, contact).
+This is a Jekyll-based personal blog and portfolio site hosted on GitHub Pages. The site features a bilingual interface (English and Spanish) with blog posts written in Markdown, styled using Tailwind CSS. The homepage is a single document: a masthead, a left rail (nav, currently, contact) and one continuous reading column (intro, work, writing, contact). Inner pages (about, services, posts) still use the original dark theme.
 
 ## Build and Development Commands
 
@@ -32,19 +32,22 @@ Run both in separate terminals:
 ### Layouts Hierarchy
 
 - `default.html`: Base layout — SEO meta tags, Google Fonts (Raleway, Space Grotesk, Source Code Pro), Google Analytics, structured data, includes header/footer
-- `landing.html`: Extends default — single-page homepage with section includes (hero, works, craftsmanship, blog)
+- `landing.html`: Extends default — the light home page: masthead, rail + reading column (intro, work, writing, contact), site footer. `default.html` skips header/footer and switches the body class when `page.layout == "landing"`.
 - `post.html`: Extends default — individual blog post with `.post` typography class
 - `page.html`: Extends default — generic content pages (about, services)
 - `home.html`: Legacy layout (replaced by `landing.html` for homepages)
 
 ### Landing Page Sections (`_includes/landing/`)
 
-The homepage is composed of four section includes, each with bilingual support via `{% if page.lang == "es" %}{% endif %}` conditionals:
+Each include carries its own bilingual copy via `{% if page.lang == "es" %}{% endif %}` conditionals:
 
-- `hero.html`: Large name typography, subtitle, tech badges, CSS-animated scrolling ticker
-- `works.html`: Portfolio grid loaded from `_data/works.yml` or `_data/works_es.yml`
-- `craftsmanship.html`: Services section with numbered items (01-03)
-- `blog.html`: Recent posts filtered by `site.posts | where:"lang", page.lang`
+- `masthead.html`: Name, role, availability, language switch
+- `rail.html`: Section nav, "Currently", contact links
+- `intro.html`: Statement, two paragraphs, CTA
+- `work.html`: Project rows from `_data/works.yml` or `_data/works_es.yml`
+- `writing.html`: Latest posts filtered by `site.posts | where:"lang", page.lang`, with reading time and localized dates
+- `contact.html`: Closing statement and email
+- `site-footer.html`: Copyright and location line
 
 ### Multilingual Content Organization
 
@@ -59,6 +62,16 @@ Custom bilingual architecture without plugins:
 
 ### Design System
 
+**Home page** (light, Inter):
+
+- **Background**: Paper (`bg-paper` #FCFBF9), hairlines in `border-line` #E3E0D9
+- **Text**: `text-ink` #17181A, secondary `text-ink-soft` #6B6E70
+- **Accent**: Navy `accent` #1B3A6B, tint `accent-tint` #E4E9F2
+- **Type scale**: `text-label` 13 / `text-small` 14 / `text-body` 16 / `text-h3` 22 / `text-h2` 30 / `text-h1` 44, all in `font-inter`
+- **Layout**: `max-w-[1160px]`, rail `232px` + `minmax(0,1fr)` at `lg`, stacked below it
+
+**Inner pages** (dark, legacy):
+
 - **Background**: Pure black (`bg-black`) with `bg-gray-950`/`bg-gray-900` for cards
 - **Accent color**: Lime/chartreuse (`lime-400` for highlights, `lime-300` for hover)
 - **Fonts**: Space Grotesk (`font-display`) for headings, Raleway (`font-sans`) for body, Source Code Pro for code
@@ -69,7 +82,7 @@ Custom bilingual architecture without plugins:
 
 - **Input**: `src/input.css` — Tailwind directives, `.post` typography styles, ticker utility
 - **Output**: `assets/css/styles.css` (generated, do not edit directly)
-- **Config**: `tailwind.config.js` — font families (sans, display), scroll animation keyframes, custom slate-750 color
+- **Config**: `tailwind.config.js` — font families (sans, display, inter), `paper`/`ink`/`accent` palette, the `label`–`h1` type scale, scroll animation keyframes, custom slate-750 color
 - **Content paths**: Scans `_layouts/`, `_includes/`, root `.md` files, and `_posts/`
 
 ### Front Matter Requirements for Posts
@@ -89,7 +102,7 @@ categories:
 
 ## Key Data Files
 
-- `_data/works.yml` / `_data/works_es.yml`: Portfolio projects (id, title, subtitle, description, year, gradient, tags)
+- `_data/works.yml` / `_data/works_es.yml`: Portfolio projects (id, title, meta, description, year, tags, featured)
 - `_data/navigation.yml`: Language switcher links
 - `_config.yml`: Site config — title, url, languages, plugins (jekyll-sitemap)
 
