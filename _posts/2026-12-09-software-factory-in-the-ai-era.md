@@ -6,7 +6,7 @@ summary: "En los últimos dos meses he estado usando mi workflow para tener una 
 lang: es
 image: /assets/images/2026-12-09/feature-review-workflow.png
 categories:
-  - fabrica de software
+  - fabrica-de-software
   - ai
   - opinión
 ---

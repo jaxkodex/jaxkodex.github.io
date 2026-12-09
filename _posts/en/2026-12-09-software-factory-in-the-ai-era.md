@@ -6,7 +6,7 @@ summary: "I've been using my own software factory workflow for the last two mont
 lang: en
 image: /assets/images/2026-12-09/feature-review-workflow.png
 categories:
-  - software factories
+  - software-factory
   - ai
   - opinion
 ---
