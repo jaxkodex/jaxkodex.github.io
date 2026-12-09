@@ -174,11 +174,12 @@
         gtag('config', 'G-1MLXQT6KSW');
     </script>
   </head>
-<body class="{% if page.layout == 'landing' %}bg-paper font-inter text-ink antialiased{% else %}bg-black{% endif %}">
-    {%- unless page.layout == "landing" -%}{% include header.html %}{%- endunless -%}
+{% if site.light_layouts contains page.layout %}{% assign light = true %}{% endif %}
+<body class="{% if light %}bg-paper font-inter text-ink antialiased{% else %}bg-black{% endif %}">
+    {%- unless light -%}{% include header.html %}{%- endunless -%}
 
     {{ content }}
 
-    {%- unless page.layout == "landing" -%}{% include footer.html %}{%- endunless -%}
+    {%- unless light -%}{% include footer.html %}{%- endunless -%}
 </body>
 </html>

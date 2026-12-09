@@ -33,9 +33,12 @@ Run both in separate terminals:
 
 - `default.html`: Base layout — SEO meta tags, Google Fonts (Raleway, Space Grotesk, Source Code Pro), Google Analytics, structured data, includes header/footer
 - `landing.html`: Extends default — the light home page: masthead, rail + reading column (intro, work, writing, contact), site footer. `default.html` skips header/footer and switches the body class when `page.layout == "landing"`.
-- `post.html`: Extends default — individual blog post with `.post` typography class
+- `work.html`: Extends default — the work index (title, short intro, project rows, contact), used by `work.md` / `proyectos.md`
+- `post.html`: Extends default — individual post in the light theme: title/subtitle, meta rail (date, reading time, topics, translation link), `.post` typography
 - `page.html`: Extends default — generic content pages (about, services)
 - `home.html`: Legacy layout (replaced by `landing.html` for homepages)
+
+`_layouts/default.html` reads `light_layouts` from `_config.yml` (currently `landing`, `work`, `post`): those layouts get the light body (`bg-paper font-inter`) and skip the dark header/footer includes; every other layout keeps the original dark chrome.
 
 ### Landing Page Sections (`_includes/landing/`)
 
@@ -45,7 +48,8 @@ Each include carries its own bilingual copy via `{% if page.lang == "es" %}{% en
 - `rail.html`: Section nav, "Currently", contact links
 - `intro.html`: Statement, two paragraphs, CTA
 - `work.html`: Project rows from `_data/works.yml` or `_data/works_es.yml`
-- `writing.html`: Latest posts filtered by `site.posts | where:"lang", page.lang`, with reading time and localized dates
+- `writing.html`: The home page's main section — posts filtered by `site.posts | where:"lang", page.lang`, each with summary, categories, reading time and localized dates
+- `work-teaser.html`: Single quiet row on the home linking to the work page (project names come from the works data)
 - `contact.html`: Closing statement and email
 - `site-footer.html`: Copyright and location line
 
@@ -55,7 +59,7 @@ Custom bilingual architecture without plugins:
 
 - **Homepages**: `index.md` (English, layout: landing), `es.md` (Spanish, layout: landing)
 - **Blog posts**: `_posts/YYYY-MM-DD-title.md` (lang: es), `_posts/en/YYYY-MM-DD-title.md` (lang: en)
-- **Pages**: Parallel files — `about.md`/`acerca-de.md`, `services.md`/`servicios.md`
+- **Pages**: Parallel files — `about.md`/`acerca-de.md`, `services.md`/`servicios.md`, `work.md`/`proyectos.md` (front matter `alt_url` points at the counterpart for the masthead language switch)
 - **Navigation**: Language switcher in `_data/navigation.yml`
 - **Data files**: Parallel YAML files — `_data/works.yml`/`_data/works_es.yml`
 - **Post filtering**: `{% assign posts = site.posts | where:"lang", page.lang %}`

@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+{% include landing/masthead.html switch_url=page.alt_url %}
+
+<div class="mx-auto max-w-[1160px] px-6 md:px-8">
+  <div class="grid grid-cols-1 gap-10 pt-10 pb-16 lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-[72px] lg:pt-14 lg:pb-24">
+    {% include landing/rail.html %}
+    <main class="order-1 flex flex-col gap-10 lg:order-2 lg:gap-[72px]">
+
+      <section>
+        <h1 class="max-w-[30ch] text-[32px] font-semibold leading-[1.18] tracking-[-0.022em] text-ink md:text-h1">
+          {% if page.lang == "es" %}Sistemas que he construido.{% else %}Systems I have built.{% endif %}
+        </h1>
+        <p class="mt-6 max-w-[62ch] text-body text-ink-soft">
+          {% if page.lang == "es" %}
+          Plataformas, herramientas y servicios que diseñé, construí y puse en producción — con las decisiones de arquitectura que las hicieron aguantar.
+          {% else %}
+          Platforms, tools and services I designed, built and put into production — along with the architecture decisions that made them hold.
+          {% endif %}
+        </p>
+      </section>
+
+      {% include landing/work.html %}
+      {% include landing/contact.html %}
+
+    </main>
+  </div>
+</div>
+
+{% include landing/site-footer.html %}

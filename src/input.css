@@ -11,65 +11,83 @@
     @apply bg-accent-tint text-ink;
   }
 
-  .post p {
-    @apply mb-5 text-base leading-relaxed text-gray-300;
+  .post {
+    @apply text-[17px] leading-[1.75] text-ink;
   }
 
-  .post h1 {
-    @apply mt-8 mb-4 text-3xl font-bold text-white;
+  .post p {
+    @apply mb-5 text-[17px] leading-[1.75] text-ink;
   }
 
   .post h2 {
-    @apply mt-6 mb-3 text-2xl font-semibold text-white;
+    @apply mt-10 mb-3 text-[26px] font-semibold tracking-[-0.015em] leading-[1.2] text-ink;
   }
 
   .post h3 {
-    @apply mt-4 mb-2 text-xl font-bold text-gray-200;
+    @apply mt-8 mb-2 text-[20px] font-semibold leading-[1.3] text-ink;
   }
 
-  .post img {
-    @apply mx-auto my-6 rounded-lg;
+  .post h4 {
+    @apply mt-6 mb-2 text-body font-semibold text-ink;
   }
 
-  .post ul {
-    @apply list-disc ml-7 mb-4 text-gray-300;
-  }
-
-  .post ol {
-    @apply list-decimal ml-7 mb-4 text-gray-300;
+  .post strong {
+    @apply font-semibold text-ink;
   }
 
   .post a {
-    @apply text-lime-400 hover:text-lime-300 underline transition-colors;
+    @apply text-accent underline decoration-accent-tint decoration-2 underline-offset-2 transition-colors hover:decoration-accent;
   }
 
-  .post table {
-    @apply mx-auto table-auto rounded-lg my-6;
+  .post img {
+    @apply mx-auto my-8 max-w-full rounded-sm border border-line;
   }
 
-  .post table thead {
-    @apply rounded-t-lg border border-gray-700 overflow-hidden bg-gray-800;
+  .post ul {
+    @apply mb-5 ml-6 list-disc;
   }
 
-  .post table tr th, .post table tr td {
-    @apply px-4 py-3 text-center;
+  .post ol {
+    @apply mb-5 ml-6 list-decimal;
   }
 
-  .post table tr td {
-    @apply border border-gray-700;
+  .post li {
+    @apply mb-1.5;
+  }
+
+  .post blockquote {
+    @apply my-6 border-l-2 border-line pl-5 text-ink-soft italic;
+  }
+
+  .post hr {
+    @apply my-10 border-line;
   }
 
   .post code {
-    @apply rounded-md px-2 py-1 text-sm bg-gray-900 text-lime-300 break-words;
+    @apply rounded bg-surface px-1.5 py-0.5 text-[14px] text-ink break-words;
     font-family: 'Source Code Pro', monospace;
   }
 
   .post pre {
-    @apply bg-gray-900 rounded-lg p-4 overflow-x-auto my-4;
+    @apply my-6 overflow-x-auto rounded-sm border border-line bg-surface p-4;
+    font-family: 'Source Code Pro', monospace;
   }
 
   .post pre code {
-    @apply bg-transparent p-0;
+    @apply border-0 bg-transparent p-0 text-[13px] leading-[1.6];
+  }
+
+  .post table {
+    @apply my-6 w-full table-auto border-collapse text-small;
+  }
+
+  .post table tr th,
+  .post table tr td {
+    @apply border-b border-line px-3 py-2 text-left align-top;
+  }
+
+  .post table tr th {
+    @apply font-semibold text-ink;
   }
 }
 

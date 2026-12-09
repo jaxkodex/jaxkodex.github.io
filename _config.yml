@@ -5,3 +5,10 @@ lang: en
 languages: ["en", "es"]
 plugins:
   - jekyll-sitemap
+
+# Layouts that use the light (paper/ink) theme from the Doop design.
+# Every other layout keeps the original dark theme.
+light_layouts:
+  - landing
+  - work
+  - post

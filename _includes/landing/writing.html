@@ -8,19 +8,33 @@
 <section id="writing" class="flex flex-col">
   <p class="pb-3 text-label text-ink-soft">{% if page.lang == "es" %}Artículos{% else %}Writing{% endif %}</p>
 
-  {% for post in posts limit:3 %}
+  {% for post in posts limit:6 %}
   {% assign minutos = post.content | strip_html | number_of_words | plus: 199 | divided_by: 200 %}
-  <a class="group flex items-baseline justify-between gap-6 border-t border-line py-3" href="{{ post.url | relative_url }}">
-    <span class="text-body text-ink transition-colors group-hover:text-accent">{{ post.title }}</span>
-    <span class="flex-none text-label text-ink-soft">
-      {% if page.lang == "es" %}
-        {% assign mes = post.date | date: "%-m" | minus: 1 %}
-        {{ post.date | date: "%-d" }} {{ meses[mes] }} {{ post.date | date: "%Y" }}
-      {% else %}
-        {{ post.date | date: "%-d %b %Y" }}
-      {% endif %}
-      · {{ minutos }} min
-    </span>
+  <a class="group flex flex-col border-t border-line py-6" href="{{ post.url | relative_url }}">
+
+    <div class="flex items-baseline justify-between gap-6">
+      <h2 class="text-h3 font-semibold leading-[1.25] tracking-[-0.012em] text-ink transition-colors group-hover:text-accent">
+        {{ post.title }}
+      </h2>
+      <span class="flex-none text-label text-ink-soft">
+        {% if page.lang == "es" %}
+          {% assign mes = post.date | date: "%-m" | minus: 1 %}
+          {{ post.date | date: "%-d" }} {{ meses[mes] }} {{ post.date | date: "%Y" }}
+        {% else %}
+          {{ post.date | date: "%-d %b %Y" }}
+        {% endif %}
+        · {{ minutos }} min
+      </span>
+    </div>
+
+    {% if post.summary %}
+    <p class="mt-2 max-w-[64ch] text-body text-ink-soft">{{ post.summary }}</p>
+    {% endif %}
+
+    {% if post.categories.size > 0 %}
+    <p class="mt-3 text-label text-ink-soft">{{ post.categories | join: " / " }}</p>
+    {% endif %}
+
   </a>
   {% endfor %}
 

@@ -1,11 +1,17 @@
+{% if page.lang == "es" %}
+  {% assign work_url = "/proyectos.html" %}
+{% else %}
+  {% assign work_url = "/work.html" %}
+{% endif %}
+
 <aside class="order-2 flex flex-col gap-6 lg:order-1">
 
   <nav aria-label="{% if page.lang == 'es' %}Secciones{% else %}Sections{% endif %}">
     <ul class="flex flex-row flex-wrap gap-x-5 gap-y-2 text-small text-ink lg:flex-col lg:gap-y-2">
-      <li><a class="transition-colors hover:text-accent" href="#work">{% if page.lang == "es" %}Trabajo{% else %}Work{% endif %}</a></li>
-      <li><a class="transition-colors hover:text-accent" href="#writing">{% if page.lang == "es" %}Artículos{% else %}Writing{% endif %}</a></li>
-      <li><a class="transition-colors hover:text-accent" href="#about">{% if page.lang == "es" %}Sobre mí{% else %}About{% endif %}</a></li>
-      <li><a class="transition-colors hover:text-accent" href="#contact">{% if page.lang == "es" %}Contacto{% else %}Contact{% endif %}</a></li>
+      <li><a class="transition-colors hover:text-accent" href="{{ '/' | relative_url }}#writing">{% if page.lang == "es" %}Artículos{% else %}Writing{% endif %}</a></li>
+      <li><a class="transition-colors hover:text-accent" href="{{ work_url | relative_url }}">{% if page.lang == "es" %}Trabajo{% else %}Work{% endif %}</a></li>
+      <li><a class="transition-colors hover:text-accent" href="{{ '/' | relative_url }}#about">{% if page.lang == "es" %}Sobre mí{% else %}About{% endif %}</a></li>
+      <li><a class="transition-colors hover:text-accent" href="{{ '/' | relative_url }}#contact">{% if page.lang == "es" %}Contacto{% else %}Contact{% endif %}</a></li>
     </ul>
   </nav>
 

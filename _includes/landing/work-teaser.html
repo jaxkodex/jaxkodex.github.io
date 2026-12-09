@@ -1,0 +1,20 @@
+{% if page.lang == "es" %}
+  {% assign works = site.data.works_es %}
+  {% assign work_url = "/proyectos.html" %}
+{% else %}
+  {% assign works = site.data.works %}
+  {% assign work_url = "/work.html" %}
+{% endif %}
+
+{% capture nombres %}{% for work in works %}{{ work.title }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+
+<section id="work" class="flex flex-col">
+  <p class="pb-3 text-label text-ink-soft">{% if page.lang == "es" %}Trabajo{% else %}Work{% endif %}</p>
+
+  <a class="group flex items-baseline justify-between gap-6 border-t border-line py-3" href="{{ work_url | relative_url }}">
+    <span class="text-body text-ink transition-colors group-hover:text-accent">{{ nombres }}</span>
+    <span class="flex-none text-label text-ink-soft">
+      {% if page.lang == "es" %}Ver el trabajo{% else %}See the work{% endif %} →
+    </span>
+  </a>
+</section>
